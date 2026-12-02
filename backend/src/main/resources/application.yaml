@@ -7,9 +7,9 @@ spring:
   application:
     name: chemical-handbook
   datasource:
-    url: jdbc:postgresql://localhost:5432/chemical-handbook
-    username: root
-    password: root
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/chemical-handbook}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
@@ -34,4 +34,4 @@ springdoc:
   host:
     url: http://localhost:8080
 image-service:
-  url: http://10.138.134.81:8000/extract-text/
+  url: ${OCR_SERVICE_URL:http://localhost:8000/extract-text/}

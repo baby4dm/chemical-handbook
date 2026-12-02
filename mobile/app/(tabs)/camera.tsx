@@ -6,13 +6,14 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { Substance } from '@/components/substance';
+import { API_URL } from '@/constants/Api';
 
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
 const SCREEN_HEIGHT = Dimensions.get('window').height;
 const SCAN_AREA_SIZE = SCREEN_WIDTH * 0.9;
 
-const OCR_SERVER_URL = `http://10.138.134.81:8080/substances/extract-text`;
+const OCR_SERVER_URL = `${API_URL}/substances/extract-text`;
 
 type PhotoType = 
   | ImageManipulator.ImageResult 

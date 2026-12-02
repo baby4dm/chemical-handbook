@@ -26,6 +26,7 @@ import {
   WaterDanger
 } from '@/components/substance';
 import { addToBookmarks, removeFromBookmarks, isSubstanceBookmarked } from '@/components/bookmarksStorage';
+import { API_URL } from '@/constants/Api';
 
 interface SearchParams {
   [key: string]: string;
@@ -71,7 +72,7 @@ const DirectoryScreen = () => {
         };
         
         const queryParams = new URLSearchParams(params);
-        const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+        const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
         
         if (!response.ok) throw new Error('Network response was not ok');
         
@@ -113,7 +114,7 @@ const DirectoryScreen = () => {
         if (filters.waterDanger) params.waterDanger = filters.waterDanger;
 
         const queryParams = new URLSearchParams(params);
-        const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+        const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
         
         if (!response.ok) throw new Error('Network response was not ok');
         
@@ -155,7 +156,7 @@ const DirectoryScreen = () => {
           if (filters.waterDanger) params.waterDanger = filters.waterDanger;
 
           const queryParams = new URLSearchParams(params);
-          const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+          const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
           
           if (!response.ok) throw new Error('Network response was not ok');
           
@@ -218,9 +219,9 @@ const DirectoryScreen = () => {
   
       const queryParams = new URLSearchParams(params);
       
-      console.log('Search URL:', `http://10.138.134.81:8080/substances/search?${queryParams}`);
+      console.log('Search URL:', `${API_URL}/substances/search?${queryParams}`);
   
-      const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+      const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
       
       if (!response.ok) {
         throw new Error('Network response was not ok');
@@ -265,7 +266,7 @@ const DirectoryScreen = () => {
     
         const queryParams = new URLSearchParams(params);
     
-        const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+        const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
         
         if (!response.ok) {
           throw new Error('Network response was not ok');
@@ -353,9 +354,9 @@ const DirectoryScreen = () => {
       }
   
       const queryParams = new URLSearchParams(params);
-      console.log('Filter URL:', `http://10.138.134.81:8080/substances/search?${queryParams}`);
+      console.log('Filter URL:', `${API_URL}/substances/search?${queryParams}`);
   
-      const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+      const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
       
       if (!response.ok) {
         throw new Error('Network response was not ok');
@@ -399,7 +400,7 @@ const DirectoryScreen = () => {
       }
   
       const queryParams = new URLSearchParams(params);
-      const response = await fetch(`http://10.138.134.81:8080/substances/search?${queryParams}`);
+      const response = await fetch(`${API_URL}/substances/search?${queryParams}`);
       
       if (!response.ok) {
         throw new Error('Network response was not ok');

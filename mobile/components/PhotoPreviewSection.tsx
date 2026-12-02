@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { TouchableOpacity, SafeAreaView, Image, StyleSheet, View, Text, Alert, ActivityIndicator } from 'react-native';
 import { Fontisto } from '@expo/vector-icons';
 import { CameraCapturedPicture } from 'expo-camera';
+import { OCR_URL } from '@/constants/Api';
 
 // Replace with your actual server URL
-const OCR_SERVER_URL = 'http://10.138.134.126:8000/extract-text/';
+const OCR_SERVER_URL = `${OCR_URL}/extract-text/`;
 
 
 interface PhotoPreviewSectionProps {

@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: chemical-handbook
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d chemical-handbook"]
+      interval: 5s
+      retries: 10
+
+  ocr-service:
+    build: ./ocr-service
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ocr-service:
+        condition: service_started
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/chemical-handbook
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      OCR_SERVICE_URL: http://ocr-service:8000/extract-text/
+      # The app validates the schema on startup; on a fresh database let Hibernate create it
+      SPRING_JPA_HIBERNATE_DDL_AUTO: ${DDL_AUTO:-update}
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:

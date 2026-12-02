@@ -16,6 +16,7 @@ import { Search, FileText, Database, Scan, Info, Beaker, Bookmark } from 'lucide
 import { getHistory, addToHistory, clearHistory, HistoryItem } from '@/components/historyStorage';
 import { addToBookmarks, removeFromBookmarks, isSubstanceBookmarked } from '@/components/bookmarksStorage';
 import { Substance } from '@/components/substance';
+import { API_URL } from '@/constants/Api';
 
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
@@ -71,7 +72,7 @@ const ExploreScreen = () => {
   
     setIsLoading(true);
     try {
-      let url = `http://10.138.134.81:8080/substances`;
+      let url = `${API_URL}/substances`;
       
       switch (currentSearchType) {
         case 'name':
@@ -493,7 +494,7 @@ return (
     onPress={async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`http://10.138.134.81:8080/substances/${encodeURIComponent(item.name)}`);
+        const response = await fetch(`${API_URL}/substances/${encodeURIComponent(item.name)}`);
         if (!response.ok) {
           throw new Error('Failed to fetch substance');
         }
